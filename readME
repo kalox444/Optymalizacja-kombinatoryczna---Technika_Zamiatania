@@ -1,0 +1,55 @@
+# Projekt 2 – Triangulacja wielokąta monotonicznego
+
+Projekt na przedmiot **Optymalizacja Kombinatoryczna** (semestr zimowy 2026/2027).  
+Implementacja w języku **Rust**.
+
+## Opis
+Program implementuje liniowy (`O(n)`) algorytm triangulacji wielokąta prostego ściśle x-monotonicznego z użyciem techniki zamiatania. Dzieli wielokąt na trójkąty i wypisuje listę `n - 3` dodanych przekątnych.
+
+## Format danych
+* **Wejście:** plik `.txt` mający `n + 1` linii:
+  * 1. linia: liczba wierzchołków `n` (`n >= 3`),
+  * kolejne `n` linii: współrzędne `x y` (liczby naturalne) w kolejności przeciwnej do ruchu wskazówek zegara (pierwszy wierzchołek nie musi być skrajnie lewy ani prawy).
+* **Wyjście:** lista dodanych przekątnych (każda jako dwie pary współrzędnych końców).
+
+## Uruchomienie
+```
+cargo run -- przyklad.txt
+
+```
+
+## Przykład
+Wejście:
+```text
+12
+20 60
+15 100
+10 0
+100 0
+95 100
+90 60
+80 30
+76 24
+70 20
+40 20
+34 24
+30 30
+```
+
+Wyjście:
+```text
+(10,0) (20,60)
+(10,0) (30,30)
+(10,0) (34,24)
+(10,0) (40,20)
+(10,0) (70,20)
+(100,0) (70,20)
+(100,0) (76,24)
+(100,0) (80,30)
+(100,0) (90,60)
+```
+
+## Struktura repozytorium
+* `src/` – kod programu (wczytanie pliku i algorytm podzielony na funkcje)
+* `testy/` – pliki `.txt` z testowanymi wielokątami
+
