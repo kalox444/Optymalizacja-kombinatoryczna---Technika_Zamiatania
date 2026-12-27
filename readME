@@ -4,7 +4,7 @@ Projekt na przedmiot **Optymalizacja Kombinatoryczna** (semestr zimowy 2026/2027
 Implementacja w języku **Rust**.
 
 ## Opis
-Program implementuje liniowy (`O(n)`) algorytm triangulacji wielokąta prostego ściśle x-monotonicznego z użyciem techniki zamiatania. Dzieli wielokąt na trójkąty i wypisuje listę `n - 3` dodanych przekątnych.
+Program napisany w rust implementuje liniowy (`O(n)`) algorytm triangulacji wielokąta prostego ściśle x-monotonicznego z użyciem techniki zamiatania. Dzieli wielokąt na trójkąty i wypisuje listę `n - 3` dodanych przekątnych.
 
 ## Format danych
 * **Wejście:** plik `.txt` mający `n + 1` linii:
