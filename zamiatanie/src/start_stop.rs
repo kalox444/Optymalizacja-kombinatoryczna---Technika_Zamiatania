@@ -1,6 +1,6 @@
 use crate::typy::*;
 
-pub fn znajdz_start_stop(wielokat: &Wielokat) -> (usize, usize)
+pub fn znajdz_start_stop(wielokat: &Wielokat) -> (u64, u64)
 {
     let mut start:usize = 0;
     let mut stop:usize = 0;
@@ -17,5 +17,5 @@ pub fn znajdz_start_stop(wielokat: &Wielokat) -> (usize, usize)
             stop = i;
         }
     }
-    (start, stop)
+    (wielokat.punkty[start].id, wielokat.punkty[stop].id)
 }
