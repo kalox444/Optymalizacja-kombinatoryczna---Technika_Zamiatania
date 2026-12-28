@@ -2,8 +2,8 @@
 pub struct Punkt
 {
     pub id: u64, // numer wierzcholka
-    pub x: u64,
-    pub y: u64,
+    pub x: i64,
+    pub y: i64,
 }
 
 #[derive(Debug)]
