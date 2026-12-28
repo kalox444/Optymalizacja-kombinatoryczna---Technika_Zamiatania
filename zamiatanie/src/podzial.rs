@@ -1,0 +1,1 @@
+// nadawanie etykiety start, stop, gora, dol
