@@ -31,7 +31,8 @@ pub struct Wierzcholek
 
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct Przekatna {
+pub struct Przekatna
+{
     pub a: Punkt,
     pub b: Punkt,
 }
