@@ -1,4 +1,3 @@
-use core::panic::PanicInfo;
 use crate::typy::*; // crate korzen projektum-> src/main.rs, * -> wszystko co jest jako pub
 use std::io;
 
@@ -35,60 +34,64 @@ pub fn wczytywanie_danych_z_terminala() -> Wielokat
 
     if czysta_liczba_punktow < 3
     {
-        panic!{"Figura musi posiadac minimum 3 punkty 'X Y' "}
+        panic!("Figura musi posiadac minimum 3 punkty 'X Y' ");
     }
 
 
 
+    let mut punkty:Vec<Punkt> = Vec::new();
+
+
+    for id in 0..czysta_liczba_punktow
+    {
+        let mut wczytana_linia_z_wspolrzednymi = String::new();
+
+        io::stdin().read_line(&mut wczytana_linia_z_wspolrzednymi).expect("Nie udalo sie wcztaj lini z punktami X Y");
+
+        let mut dwie_wspoprzedne = wczytana_linia_z_wspolrzednymi.split_whitespace();
+
+        let text_x = match dwie_wspoprzedne.next()
+        {
+            Some(t) => t,
+            None => panic!("Brakuje X podczas wczytywania"),
+        };
+
+        let text_y = match dwie_wspoprzedne.next()
+        {
+            Some(t) => t,
+            None => panic!("Brakuje y podczas wczytywania"),
+        };
+
+        if dwie_wspoprzedne.next().is_some()
+        {
+            panic!("W linii miały być tylko  'X Y' a jest wiecej liczb");
+        }
+
+
+        let x:i64 = match text_x.parse::<i64>()
+        {
+            Ok(liczba) => liczba,
+            Err(_) => panic!("Blad podczas parsowania punktu X"),
+        };
 
 
 
+        let y:i64 = match text_y.parse::<i64>()
+        {
+            Ok(liczba) => liczba,
+            Err(_) => panic!("Blad podczas parsowania punktu y"),
+        };
+
+        if x < 0 || y < 0
+        {
+            panic!("Wspolrzdne nie moga miec ujemnych pkt");
+        }
 
 
 
+       punkty.push(Punkt{id, x, y});
 
-    //let mut punkty = Vec::new();
 
-
-    // for id in 0..czysta_liczba_punktow
-    // {
-    //     let mut wczytana_linia_z_wspolrzednymi = String::new();
-    //
-    //     io::stdin().read_line(&mut wczytana_linia_z_wspolrzednymi).expect("Nie udalo sie wcztaj lini z punktami X Y");
-    //
-    //     let mut dwie_wspoprzedne = wczytana_linia_z_wspolrzednymi.split_whitespace();
-    //
-    //     let text_x = match dwie_wspoprzedne.next()
-    //     {
-    //         Some(t) => t,
-    //         None => panic!("Brakuje X podczas wczytywania"),
-    //     };
-    //
-    //     let x:usize = match text_x.parse::<usize>()
-    //     {
-    //         Ok(liczba) => liczba,
-    //         Err(_) => panic!("Blad podczas parsowania punktu X"),
-    //     };
-    //
-    //     let text_y = match dwie_wspoprzedne.next()
-    //     {
-    //         Some(t) => t,x
-    //         None => panic!("Brakuje y podczas wczytywania"),
-    //     };
-    //
-    //     let y:usize = match text_y.parse::<usize>()
-    //     {
-    //         Ok(liczba) => liczba,
-    //         Err(_) => panic!("Blad podczas parsowania punktu y"),
-    //     };
-    //
-    //     punkty.push(Punkt {
-    //         id,
-    //         x,
-    //         y,
-    //     });
-    //
-    //
-    // }
+    }
     Wielokat{punkty}
 }
