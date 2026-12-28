@@ -46,7 +46,18 @@ pub fn jedna_finalna_lista(wielokat: &Wielokat, start: u64, stop: u64, gora: &Ve
 
         lista.push(Wierzcholek { id: stop, etykieta: Etykieta::Stop });
 
-        lista
+        for i in 1..lista.len()
+        {
+            let poprzedni_x = wielokat.punkty[lista[i - 1].id as usize].x;
+            let obecny_x = wielokat.punkty[lista[i].id as usize].x;
+
+            if obecny_x <= poprzedni_x {
+                panic!("welokąt nie jest ściśle x monotoniczny");
+            }
+        }
+
+
+    lista
 }
 
 
