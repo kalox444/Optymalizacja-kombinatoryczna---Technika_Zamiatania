@@ -14,17 +14,24 @@ pub fn wczytywanie_danych_z_terminala() -> Wielokat
     //let pierwsza_linia:u64 = liczba_punktow.trim().parse().expect("Nie udało się zmienic ilosc punktow na liczbe ze stringa");
 
 
-    let pierwsza_linia:Vec<&str> = liczba_punktow.split_whitespace().collect();
+    let mut pierwsza_linia = liczba_punktow.split_whitespace();
 
+    let pierwsza = pierwsza_linia.next().expect("Nic nie wpisano");
 
-    if pierwsza_linia.len() != 1
+    if pierwsza_linia.next().is_some()
     {
-        panic!("W pierwszej linia powinna być 1 liczba mowiaca ile pkt bedzie");
+        panic!("Miala byc tylko 1 liczba ");
     }
 
 
-    let czysta_liczba_punktow:u64 = pierwsza_linia[0].parse().expect("Blad podczas parsowania 1 liczby z pliku na unsigned int");
+    // if pierwsza_linia.len() != 1
+    // {
+    //     panic!("W pierwszej linia powinna być 1 liczba mowiaca ile pkt bedzie");
+    // }
+    //let czysta_liczba_punktow:u64 = pierwsza_linia[0].parse().expect("Blad podczas parsowania 1 liczby z pliku na unsigned int");
 
+
+    let czysta_liczba_punktow:u64 = pierwsza.parse().expect("Blad podaczas parsowania ilosc punktow");
 
     if czysta_liczba_punktow < 3
     {
