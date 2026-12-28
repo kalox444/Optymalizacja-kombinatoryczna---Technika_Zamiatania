@@ -55,8 +55,20 @@ pub fn podzial_gora_dol(wielokat: &Wielokat, start: u64, stop:u64) -> ( Vec<u64>
         {
             pierwsza_liczba_za_stop = 0;
         }
-
     }
+
+
+    if gora.contains(&start) || gora.contains(&stop)
+    {
+        panic!("start lub stop trafił do gora");
+    }
+
+    if dol.contains(&start) || dol.contains(&stop)
+    {
+        panic!("start lub stop trafił do dol");
+    }
+
+
 
     gora.reverse();
     (gora, dol)
