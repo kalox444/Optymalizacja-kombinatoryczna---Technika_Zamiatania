@@ -1,9 +1,9 @@
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Punkt
 {
-    pub id: i64, // numer wierzcholka
-    pub x: i64,
-    pub y: i64,
+    pub id: u64, // numer wierzcholka
+    pub x: u64,
+    pub y: u64,
 }
 
 #[derive(Debug)]
